@@ -32,9 +32,9 @@ export const createEmergency =
         await Emergency.create( {
           ...req.body,
 
-          user:
-            ( req as AuthenticatedRequest )
-              .user.userId,
+          reporterName:
+            req.body.reporterName ||
+            "Anonymous Citizen",
         } );
 
       // realtime
@@ -67,10 +67,6 @@ export const getEmergencies =
 
       const emergencies =
         await Emergency.find()
-          .populate(
-            "user",
-            "name email"
-          )
           .sort( {
             createdAt: -1,
           } );
@@ -87,3 +83,4 @@ export const getEmergencies =
       next( err );
     }
   };
+  

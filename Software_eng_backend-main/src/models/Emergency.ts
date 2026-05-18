@@ -19,7 +19,7 @@ export interface IEmergency
 
   status: string;
 
-  user: Types.ObjectId;
+  reporterName: string;
 }
 
 const emergencySchema =
@@ -62,10 +62,9 @@ const emergencySchema =
         default: "active",
       },
 
-      user: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-        required: true,
+      reporterName: {
+        type: String,
+        default: "Anonymous Citizen",
       },
     },
 

@@ -19,7 +19,6 @@ router.get(
 
 router.post(
   "/",
-  protect,
   createEmergency
 );
 
